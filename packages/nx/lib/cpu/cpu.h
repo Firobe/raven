@@ -25,7 +25,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if defined(_WIN32)
+#if defined(_WIN32) || !defined(_ISOC11_SOURCE)
 #include <malloc.h>
 #endif
 
@@ -710,8 +710,10 @@ static inline void nx_stream_drain(void) {
 static inline void *nx_cpu_aligned(size_t align, size_t bytes) {
 #if defined(_WIN32)
   return _aligned_malloc(bytes, align);
-#else
+#elif defined(_ISOC11_SOURCE)
   return aligned_alloc(align, bytes);
+#else
+  return memalign(align, bytes);
 #endif
 }
 
