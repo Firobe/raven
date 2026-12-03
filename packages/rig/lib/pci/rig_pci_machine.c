@@ -7,7 +7,7 @@
 
 #define _GNU_SOURCE
 #include <sys/types.h>
-#ifdef __linux__
+#if __has_include(<sys/sysmacros.h>)
 #include <sys/sysmacros.h>
 #endif
 
