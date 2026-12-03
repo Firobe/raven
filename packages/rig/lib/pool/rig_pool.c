@@ -407,7 +407,6 @@ typedef struct {
 
 /* floor (i * total / chunks), exactly. */
 static inline int64_t bound(const job *j, int64_t i) {
-  if (j->wide) return (int64_t)((__int128)i * j->total / j->chunks);
   return i * j->total / j->chunks;
 }
 
