@@ -1,3 +1,0 @@
-# rig addresses memory beyond what a 32-bit int holds, and its PCI drivers
-# store values little-endian.
-available: arch != "x86_32" & arch != "arm32" & arch != "ppc32" & arch != "s390x"

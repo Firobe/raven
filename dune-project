@@ -23,8 +23,6 @@
 
 (generate_opam_files true)
 
-(opam_file_location inside_opam_directory)
-
 (package
  (name lz)
  (dir packages/lz)
